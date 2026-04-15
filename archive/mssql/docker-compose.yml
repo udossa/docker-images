@@ -1,0 +1,19 @@
+services:
+  mssql:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: mssql-server
+    environment:
+      - ACCEPT_EULA=Y
+      - DB_TYPE=mssql
+      - MSSQL_USER=${MSSQL_USER}
+      - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD}
+      - MSSQL_PID=${MSSQL_PID}
+    ports:
+      - "${MSSQL_TCP_PORT}:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+
+volumes:
+  mssql-data:
